@@ -1,6 +1,7 @@
 plugins {
     id 'java'
     id 'net.serenity-bdd.serenity-gradle-plugin' version '4.1.10'
+    id "org.sonarqube" version "5.0.0.4638"
 }
 
 //extras
@@ -16,7 +17,7 @@ dependencies {
 
      // Serenity core
     testImplementation "net.serenity-bdd:serenity-core:${serenityVersion}"
-    testImplementation "net.serenity-bdd:serenity-junit5:${serenityVersion}"
+    testImplementation "net.serenity-bdd:serenity-junit:${serenityVersion}"
 
     // Screenplay pattern
     testImplementation "net.serenity-bdd:serenity-screenplay:${serenityVersion}"
@@ -24,8 +25,8 @@ dependencies {
     // ⭐ Screenplay for API / REST testing
     testImplementation "net.serenity-bdd:serenity-screenplay-rest:${serenityVersion}"
 
-    // JUnit 5
-    testImplementation "org.junit.jupiter:junit-jupiter:5.10.1"
+    // JUnit 4
+    testImplementation "junit:junit:4.13.2"
 
     // JSON assertions 
     testImplementation "org.assertj:assertj-core:3.25.1"
@@ -35,16 +36,25 @@ dependencies {
 
     testImplementation "net.serenity-bdd:serenity-ensure:${serenityVersion}"
 
-    // Cucumber JUnit 5 engine (REQUIRED)
-    testImplementation "io.cucumber:cucumber-junit-platform-engine:7.15.0"
+    // Cucumber JUnit 5 engine (not needed for JUnit 4)
+    // testImplementation "io.cucumber:cucumber-junit-platform-engine:7.15.0"
 
-    // JUnit Platform Suite API (REQUIRED)
-    testImplementation "org.junit.platform:junit-platform-suite:1.10.2"
+    // JUnit Platform Suite API (not needed)
+    // testImplementation "org.junit.platform:junit-platform-suite:1.10.2"
 
-    testRuntimeOnly "org.junit.platform:junit-platform-suite-engine:1.10.2"
+    // testRuntimeOnly "org.junit.platform:junit-platform-suite-engine:1.10.2"
 
     // Required for Gradle/IDE to launch the JUnit Platform
-    testRuntimeOnly "org.junit.platform:junit-platform-launcher"
+    // testRuntimeOnly "org.junit.platform:junit-platform-launcher"
+}
+
+sonar {
+    properties {
+        property "sonar.projectKey", "pokeapi-tests"
+        property "sonar.projectName", "PokeAPI Tests"
+        property "sonar.host.url", "http://localhost:9000" // Change if using SonarCloud
+        property "sonar.token", "squ_45acaccdf789c52254f22042e31b35e2fda8647a"
+    }
 }
 
 // Apply a specific Java toolchain to ease working on different environments.
@@ -55,8 +65,7 @@ java {
 }
 
 test {
-    useJUnitPlatform()
-    include '**/CucumberTestSuite.class' // Ensure your runner is included
+    // useJUnitPlatform()  // Not needed for JUnit 4
     
     // Optional: show test results in console
     testLogging {
